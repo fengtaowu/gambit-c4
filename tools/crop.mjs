@@ -1,0 +1,6 @@
+// 局部放大：node tools/crop.mjs 输出名 '图名:x,y,w,h' ... （像素级放大到 3 倍，可多张并排；加 =8 改倍数，加 ^2.2 提亮暗部）
+import fs from 'node:fs'; import { chromium } from 'playwright-core';
+const [out, ...f] = process.argv.slice(2); const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true }); const p = await b.newPage({ viewport: { width: 1600, height: 400 } });
+const it = f.map((s) => { const [, n, x, y, w, h, , z = 3, , g = 1] = s.match(/^(.+?):(\d+),(\d+),(\d+),(\d+)(=([\d.]+))?(\^([\d.]+))?$/); return { n, x, y, w, h, z: +z, g: +g }; });
+await p.setContent(`<body style="margin:0;background:#444;display:flex;flex-wrap:wrap;gap:6px;font:12px sans-serif;color:#fff">${it.map((i) => `<figure style="margin:0;position:relative;width:${i.w * i.z}px;height:${i.h * i.z}px;overflow:hidden"><img style="position:absolute;left:${-i.x * i.z}px;top:${-i.y * i.z}px;image-rendering:pixelated;transform-origin:0 0;transform:scale(${i.z});filter:brightness(${i.g})" src="data:image/png;base64,${fs.readFileSync(`shots/${i.n}.png`).toString('base64')}"><b style="position:absolute;left:2px;top:2px;background:#000a;padding:1px 4px">${i.n}</b></figure>`).join('')}</body>`);
+await p.waitForTimeout(250); await p.screenshot({ path: `shots/${out}.png`, fullPage: true }); await b.close();

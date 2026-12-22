@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  落子 C4。原创设计，模型、贴图、声音都由代码生成。
+  页面内含：three.js (MIT License, Copyright 2010-2026 three.js authors)；
+  Noto Serif SC (SIL Open Font License 1.1, Copyright Google Inc.) 与
+  Caveat (SIL Open Font License 1.1, Copyright 2014 The Caveat Project Authors) 的字符子集。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c120f">
+<meta name="description" content="后翼弃兵主题的网页 3D 互动场景：第二手的弃兵落在 c4，它是一颗 C4。吃，还是不吃？">
+<title>落子 C4</title>
+<style>/*CSS*/</style>
+</head>
+<body data-mode="load">
+<canvas id="stage" role="img" aria-label="三维棋盘场景，可拖动旋转视角"></canvas>
+
+<div id="scope" aria-hidden="true">
+  <svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid meet">
+    <defs><radialGradient id="lens"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset=".955" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
+    <circle r="452" fill="url(#lens)"/>
+    <path d="M-4000-4000H4000V4000H-4000ZM-450 0A450 450 0 1 0 450 0A450 450 0 1 0-450 0Z" fill="#030504" fill-rule="evenodd"/>
+    <g id="reticle"></g>
+  </svg>
+</div>
+
+<main id="ui">
+  <section id="title" class="plate">
+    <h1>落子<b>C4</b></h1>
+    <p>后翼弃兵，第二手：白方把一个兵送到 c4，没人保护。</p>
+    <p>这一次，它是一颗 C4。吃，还是不吃？</p>
+    <div class="acts"><button id="start" class="btn main">开局<kbd>空格</kbd></button><button id="peek" class="btn">先看枪<kbd>F</kbd></button></div>
+    <p class="fine" id="found">四个结局，建议开声音。</p>
+  </section>
+
+  <section id="ending" class="plate" aria-live="polite">
+    <p class="fine" id="e-no"></p>
+    <h2 id="e-name"></h2>
+    <p id="e-text"></p>
+    <p class="tally" id="e-tally"></p>
+    <div class="acts" id="e-acts"></div>
+  </section>
+
+  <canvas id="radar" role="img" aria-label="当前局面俯视图"></canvas>
+  <nav id="tools" aria-label="工具">
+    <button id="t-inspect">检视<kbd>F</kbd></button>
+    <button id="t-sound" aria-pressed="true">声音<kbd>M</kbd></button>
+    <button id="t-reset">重来<kbd>R</kbd></button>
+  </nav>
+  <ol id="feed" aria-label="吃子记录"></ol>
+
+  <section id="card">
+    <header><div id="moves" aria-label="棋谱"></div><output id="timer" aria-label="黑方剩余时间"></output></header>
+    <div class="body"><p id="cap" aria-live="polite"></p><div class="acts" id="acts"></div></div>
+  </section>
+
+  <p id="hint" aria-live="polite"></p>
+  <button id="fire" class="btn main">开枪</button>
+
+  <section id="parts" class="slip" aria-label="部位">
+    <h2>雷吉娜 R-64</h2>
+    <div class="tabs" id="p-tabs"></div>
+    <p id="p-text"></p>
+  </section>
+  <section id="paint" class="slip" aria-label="涂装">
+    <div class="sw" id="p-sw"></div>
+    <p id="p-note"></p>
+    <label class="wear"><span>磨损</span><input id="p-wear" type="range" min="0" max="100" value="3"><output id="p-phase"></output></label>
+    <div class="acts"><button id="p-bolt" class="btn">拉栓<kbd>E</kbd></button><button id="p-exit" class="btn main">放回棋盘<kbd>F</kbd></button></div>
+  </section>
+</main>
+<div id="load"><p>正在摆棋…</p></div>
+<noscript>这个页面需要 JavaScript 和 WebGL 2。</noscript>
+<script>/*JS*/</script>
+</body>
+</html>
